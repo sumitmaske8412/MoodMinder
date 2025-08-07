@@ -1,0 +1,32 @@
+@page
+@model MoodMinder.Pages.MoodEntries.IndexModel
+@{
+    ViewData["Title"] = "Mood Entries";
+}
+
+<h2>Mood Entries</h2>
+<a class="btn btn-primary mb-3" asp-page="Create">Add Mood Entry</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Mood</th>
+            <th>Notes</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.MoodEntries)
+    {
+        <tr>
+            <td>@item.Date.ToShortDateString()</td>
+            <td>@item.Mood</td>
+            <td>@item.Notes</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-page="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,21 @@
+@page
+@model MoodMinder.Pages.JournalEntries.EditModel
+@{
+    ViewData["Title"] = "Edit Journal Entry";
+}
+
+<h2>Edit Journal Entry</h2>
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="JournalEntry.Date" class="form-label"></label>
+        <input asp-for="JournalEntry.Date" class="form-control" type="date" />
+        <span asp-validation-for="JournalEntry.Date" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="JournalEntry.Content" class="form-label">Content</label>
+        <textarea asp-for="JournalEntry.Content" class="form-control"></textarea>
+        <span asp-validation-for="JournalEntry.Content" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

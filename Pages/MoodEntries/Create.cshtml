@@ -1,0 +1,26 @@
+@page
+@model MoodMinder.Pages.MoodEntries.CreateModel
+@{
+    ViewData["Title"] = "Add Mood Entry";
+}
+
+<h2>Add Mood Entry</h2>
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="MoodEntry.Date" class="form-label"></label>
+        <input asp-for="MoodEntry.Date" class="form-control" type="date" />
+        <span asp-validation-for="MoodEntry.Date" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MoodEntry.Mood" class="form-label">Mood (Emoji or Tag)</label>
+        <input asp-for="MoodEntry.Mood" class="form-control" />
+        <span asp-validation-for="MoodEntry.Mood" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MoodEntry.Notes" class="form-label">Notes (Optional)</label>
+        <textarea asp-for="MoodEntry.Notes" class="form-control"></textarea>
+        <span asp-validation-for="MoodEntry.Notes" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>
